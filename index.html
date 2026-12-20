@@ -45,8 +45,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.9);backdrop-fi
 .burger{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
 
 /* hero with photo */
-#hero{position:relative;color:#fff;padding:72px var(--px) 110px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;overflow:hidden;
- background:linear-gradient(105deg,rgba(26,9,7,.95) 30%,rgba(90,25,12,.72)),url("RenukaMata.jpg") center/cover,var(--deep)}
+#hero{position:relative;color:#fff;padding:72px var(--px) 110px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:40px;align-items:center;overflow:hidden;
+ background:radial-gradient(circle at 82% 28%,rgba(242,169,0,.24),transparent 46%),linear-gradient(120deg,#1a0907 30%,#5a1a0f)}
 #hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%)}
 .live{display:inline-flex;align-items:center;gap:8px;background:rgba(31,122,63,.3);border:1px solid rgba(110,220,140,.55);color:#c4f5d2;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px}
 .dot{width:9px;height:9px;border-radius:50%;background:#4cd37b;animation:pulse 1.8s infinite}
@@ -61,6 +61,19 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.9);backdrop-fi
 .b-wa{background:#25D366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.4)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
 
+/* hero: Renuka Mata photo beside quote card */
+.hv{display:grid;grid-template-columns:.85fr 1fr;gap:20px;align-items:stretch}
+.hp{position:relative;margin:0;min-height:400px;border-radius:220px 220px 26px 26px;overflow:hidden;border:4px solid var(--mar);box-shadow:0 0 0 9px rgba(242,169,0,.18),0 30px 70px rgba(0,0,0,.5)}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .8s}
+.hp:hover img{transform:scale(1.06)}
+.hp figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 20px;text-align:center;color:#fff;background:linear-gradient(to top,rgba(26,9,7,.95),transparent)}
+.hp figcaption b{display:block;font:800 22px 'Fraunces',serif;color:var(--mar)}
+.hp figcaption span{font-size:13px;color:#f3dfd2}
+@media(max-width:1100px){.hv{grid-template-columns:1fr}.hp{min-height:0;height:240px;border-radius:26px}.hp img{object-position:50% 30%}}
+
+.pt label i{color:var(--kum);margin-right:5px}
+.pt.drop label i{color:var(--grn)}
+.pt input{background:#FFF8EA;border-color:#F3D08A}
 /* fare calculator */
 .calc{background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.45);border-top:6px solid var(--mar)}
 .calc h3{font-size:23px;margin-bottom:4px}.calc p.s{font-size:14px;color:var(--mut);margin-bottom:16px}
@@ -87,6 +100,23 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.9);backdrop-fi
 .qb{background:#fff;padding:16px var(--px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .qb b{white-space:nowrap;color:var(--kum)}
 .qb select,.qb input{flex:1;min-width:130px;height:44px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:15px 'Hind',sans-serif}
+/* date pickers */
+.dt{flex:1;min-width:160px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#FFF8EA,#FFEFD0);border:2px solid #F3D08A;border-radius:14px;padding:7px 14px 5px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.dt:hover{transform:translateY(-1px)}
+.dt:focus-within{border-color:var(--kum);box-shadow:0 0 0 4px rgba(179,38,30,.14)}
+.dt span{font-size:12px;font-weight:700;color:var(--kum)}
+.dt span i{margin-right:5px;color:var(--mar)}
+.qb .dt input,.f .dt input,.row .dt input{border:0;background:transparent;height:28px;padding:0;min-width:0;font:600 16px 'Hind',sans-serif;color:var(--ink);outline:0;cursor:pointer;accent-color:var(--kum)}
+.row .dt{margin-bottom:12px}
+.row .f input{height:auto}
+/* renuka mata photo beside booking form */
+.rmc{position:relative;height:290px;border-radius:24px;overflow:hidden;margin-bottom:18px;border:4px solid #fff;box-shadow:0 16px 36px rgba(90,30,10,.24)}
+.rmc img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.rmc:hover img{transform:scale(1.05)}
+.rmc figcaption{position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;color:#fff;background:linear-gradient(to top,rgba(26,9,7,.92),transparent)}
+.rmc figcaption b{display:block;font:800 24px 'Fraunces',serif;color:var(--mar)}
+.rmc figcaption span{font-size:14px;color:#f6e3d6}
+
 .qb button{height:44px;background:var(--deep);color:#fff;border:0;border-radius:10px;padding:0 22px;font:700 14px 'Hind',sans-serif;cursor:pointer}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:40px var(--px);background:linear-gradient(135deg,var(--deep),#5a1a0f);text-align:center}
@@ -226,6 +256,8 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
     <div class="chips"><span>🛕 Mahurgad Taxi</span><span>🚗 Nanded Cab</span><span>🌿 Kinwat Tour</span><span>✅ 24/7</span><span>❄️ AC Vehicles</span></div>
   </div>
 
+  <div class="hv">
+  <figure class="hp"><img src="RenukaMata.jpg" alt="Shri Renuka Mata Mandir, Mahurgad"><figcaption><b>Jai Renuka Mata 🙏</b><span>Shri Renuka Mata Mandir, Mahurgad</span></figcaption></figure>
   <div class="calc">
     <h3>Get a Quote</h3>
     <p class="s">Choose your trip and we will send you the rate on WhatsApp.</p>
@@ -240,11 +272,14 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
         <option>Nagpur → Mahurgad</option>
         <option>Custom route</option>
       </select></div>
+    <div class="f pt"><label for="ePick"><i class="fas fa-location-dot"></i> Pickup Point</label><input id="ePick" type="text" placeholder="e.g. Kinwat bus stand, hotel, village" maxlength="80" autocomplete="off"></div>
+    <div class="f pt drop"><label for="eDrop"><i class="fas fa-flag-checkered"></i> Drop Point</label><input id="eDrop" type="text" placeholder="e.g. Renuka Mata Mandir, Nanded station" maxlength="80" autocomplete="off"></div>
     <div class="f"><label for="eVeh">Vehicle</label>
       <select id="eVeh"><option>Sedan / Dzire</option><option>Innova / Ertiga</option><option>Tempo Traveller</option><option>Any (most affordable)</option></select></div>
     <label class="chk"><input type="checkbox" id="eRound"> Include return trip</label>
     <button class="b b-wa" onclick="estimateBook()"><i class="fab fa-whatsapp"></i> Get Quote on WhatsApp</button>
     <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px">Reply within 15 minutes</p>
+  </div>
   </div>
 </section>
 
@@ -254,7 +289,8 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
   <b>⚡ Quick Book</b>
   <select id="qFrom" aria-label="From"><option>Mahurgad</option><option>Nanded</option><option>Kinwat</option><option>Shegaon</option><option>Aurangabad</option><option>Hyderabad</option></select>
   <select id="qTo" aria-label="To"><option>Nanded</option><option>Mahurgad</option><option>Kinwat</option><option>Shegaon</option><option>Aurangabad</option><option>Hyderabad</option></select>
-  <input type="date" id="qDate" aria-label="Travel date"/>
+  <label class="dt"><span><i class="fas fa-calendar-check"></i> Pickup Date</span><input type="date" id="qDate"/></label>
+  <label class="dt"><span><i class="fas fa-calendar-xmark"></i> Drop Date</span><input type="date" id="qDrop"/></label>
   <button onclick="quickBook()"><i class="fab fa-whatsapp"></i> Book on WhatsApp</button>
 </div>
 
@@ -365,6 +401,7 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
   <div class="hd c"><h2>Book a Taxi</h2><p>Call, WhatsApp or fill the form. We confirm within 15 minutes.</p></div>
   <div class="cw">
     <div>
+      <figure class="rmc"><img src="RenukaMata.jpg" alt="Shri Renuka Mata Mandir, Mahurgad" loading="lazy"><figcaption><b>Jai Renuka Mata 🙏</b><span>Plan your darshan trip with pickup and drop at your doorstep.</span></figcaption></figure>
       <div class="ci"><i class="fas fa-phone"></i><div><h4>Call / WhatsApp</h4><a href="tel:+919359511778">+91 9359511778</a></div></div>
       <div class="ci"><i class="fas fa-location-dot"></i><div><h4>Location</h4><p>Mahurgad, Nanded District<br>Maharashtra – 431745</p></div></div>
       <div class="ci"><i class="fas fa-clock"></i><div><h4>Availability</h4><p>24 hours, 7 days a week<br>Early morning darshan available</p></div></div>
@@ -374,7 +411,8 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
       <div class="row"><div class="f"><label for="cName">Your Name *</label><input id="cName" placeholder="Full name"></div><div class="f"><label for="cPhone">Mobile Number *</label><input id="cPhone" type="tel" placeholder="10-digit number" maxlength="13"></div></div>
       <div class="row"><div class="f"><label for="cFrom">From *</label><select id="cFrom"><option>Mahurgad</option><option>Nanded</option><option>Kinwat</option><option>Other Location</option></select></div>
       <div class="f"><label for="cTo">Destination *</label><select id="cTo"><option>Renuka Mata Mandir</option><option>Nanded</option><option>Kinwat</option><option>Hyderabad</option><option>Custom</option></select></div></div>
-      <div class="row"><div class="f"><label for="cDate">Travel Date *</label><input id="cDate" type="date"></div><div class="f"><label for="cPersons">Passengers</label><input id="cPersons" type="number" min="1" placeholder="e.g. 4"></div></div>
+      <div class="row"><label class="dt"><span><i class="fas fa-calendar-check"></i> Pickup Date *</span><input id="cDate" type="date"></label><label class="dt"><span><i class="fas fa-calendar-xmark"></i> Drop Date</span><input id="cDrop" type="date"></label></div>
+      <div class="row"><label class="dt"><span><i class="far fa-clock"></i> Pickup Time</span><input id="cTime" type="time"></label><div class="f"><label for="cPersons">Passengers</label><input id="cPersons" type="number" min="1" placeholder="e.g. 4"></div></div>
       <div class="f"><label for="cVehicle">Vehicle Type</label><select id="cVehicle"><option>Any (Most Affordable)</option><option>Sedan / Dzire</option><option>Innova / Ertiga</option><option>Tempo Traveller</option></select></div>
       <div class="f"><label for="cMsg">Message / Special Request</label><textarea id="cMsg" placeholder="Any special requirements..."></textarea></div>
       <div id="err" role="alert"></div>
@@ -422,24 +460,27 @@ document.getElementById('routeGrid').innerHTML=ROUTES.map(function(r){
 }).join('')+'<div class="card rt rv-in"><div class="p"><span>📍 Any Location</span><em>→</em><span>📍 Custom</span></div><div class="m"><span><i class="fas fa-star"></i> Custom route</span><span><i class="fas fa-phone"></i> Call for rate</span></div><div class="est">Custom <small>rate</small></div><a class="sm" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('I need a taxi for a custom route')+'">Custom Booking</a></div>';
 
 function estimateBook(){
-  wa('Hello, please send me the rate for this trip.\nRoute: '+eRoute.value+'\nVehicle: '+eVeh.value+'\nReturn trip: '+(eRound.checked?'Yes':'No'));
+  wa('Hello, please send me the rate for this trip.\nRoute: '+eRoute.value+'\nPickup point: '+(ePick.value.trim()||'Not given')+'\nDrop point: '+(eDrop.value.trim()||'Not given')+'\nVehicle: '+eVeh.value+'\nReturn trip: '+(eRound.checked?'Yes':'No'));
 }
 function quickBook(){
   var f=qFrom.value,t=qTo.value;
   if(f===t){alert('Please choose different From and To locations.');return}
-  wa('Hello, I want to book a taxi.\nFrom: '+f+'\nTo: '+t+'\nDate: '+(qDate.value||'Not decided'));
+  if(qDrop.value&&qDate.value&&qDrop.value<qDate.value){alert('Drop date cannot be before pickup date.');return}
+  wa('Hello, I want to book a taxi.\nFrom: '+f+'\nTo: '+t+'\nPickup date: '+(qDate.value||'Not decided')+'\nDrop date: '+(qDrop.value||'Same day / not decided'));
 }
 function submitBooking(){
   var n=cName.value.trim(),p=cPhone.value.replace(/[\s-]/g,''),e=document.getElementById('err');
   if(!n){e.textContent='Please enter your name.';cName.focus();return}
   if(!/^(\+91|91)?[6-9]\d{9}$/.test(p)){e.textContent='Please enter a valid 10-digit mobile number.';cPhone.focus();return}
-  if(!cDate.value){e.textContent='Please choose a travel date.';cDate.focus();return}
+  if(!cDate.value){e.textContent='Please choose a pickup date.';cDate.focus();return}
+  if(cDrop.value&&cDrop.value<cDate.value){e.textContent='Drop date cannot be before pickup date.';cDrop.focus();return}
   e.textContent='';
-  wa('*New Taxi Booking*\nName: '+n+'\nMobile: '+p+'\nFrom: '+cFrom.value+'\nTo: '+cTo.value+'\nDate: '+cDate.value+'\nPassengers: '+(cPersons.value||'-')+'\nVehicle: '+cVehicle.value+'\nMessage: '+(cMsg.value.trim()||'-'));
+  wa('*New Taxi Booking*\nName: '+n+'\nMobile: '+p+'\nFrom: '+cFrom.value+'\nTo: '+cTo.value+'\nPickup: '+cDate.value+(cTime.value?' at '+cTime.value:'')+'\nDrop date: '+(cDrop.value||'Same day / not decided')+'\nPassengers: '+(cPersons.value||'-')+'\nVehicle: '+cVehicle.value+'\nMessage: '+(cMsg.value.trim()||'-'));
 }
 
 var today=new Date().toISOString().split('T')[0];
 ['qDate','cDate'].forEach(function(id){var d=document.getElementById(id);d.min=today;d.value=today});
+['q','c'].forEach(function(p){var a=document.getElementById(p+'Date'),d=document.getElementById(p+'Drop');d.min=today;a.addEventListener('change',function(){d.min=a.value||today;if(d.value&&d.value<a.value)d.value=''})});
 document.getElementById('yr').textContent=new Date().getFullYear();
 burger.addEventListener('click',function(){links.classList.toggle('open')});
 links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
