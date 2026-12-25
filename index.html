@@ -227,6 +227,26 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
 .g{grid-template-columns:1fr}.row{grid-template-columns:1fr}.ft1{grid-template-columns:1fr}.fb{flex-direction:column;text-align:center}
 }
 @media(min-width:701px){.mbar{display:none}body{padding-bottom:0}.wa{bottom:22px}}
+/* darshan scene */
+.scene{height:clamp(200px,28vw,300px);overflow:hidden;background:#3b1020}
+.scene svg{display:block;width:100%;height:100%}
+.scene .sun{animation:sun 7s ease-in-out infinite alternate}
+.scene .cloud{animation:cloud 40s linear infinite}
+.scene .flag{transform-box:fill-box;transform-origin:left center;animation:flag 1s ease-in-out infinite alternate}
+.scene .glow{animation:glow 1.2s ease-in-out infinite alternate}
+.scene .car{animation:car 11s linear infinite}
+.scene .wh{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+.scene .lane{animation:lane .7s linear infinite}
+.scene .petal{animation:petal 7s linear infinite}
+@keyframes sun{from{transform:translateY(18px)}to{transform:translateY(-8px)}}
+@keyframes cloud{from{transform:translateX(-200px)}to{transform:translateX(1300px)}}
+@keyframes flag{to{transform:skewY(9deg) scaleX(.85)}}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+@keyframes car{from{transform:translateX(-160px)}to{transform:translateX(1260px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lane{to{stroke-dashoffset:-60}}
+@keyframes petal{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(40px,270px) rotate(360deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .car{transform:translateX(420px)}.scene .petal{display:none}}
 </style>
 </head>
 <body>
@@ -244,6 +264,8 @@ section{padding:50px 20px}.top{flex-direction:column;text-align:center}.top a{ma
   </ul>
   <button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
 </nav>
+
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B0F2E"/><stop offset=".55" stop-color="#B3261E"/><stop offset="1" stop-color="#FFB347"/></linearGradient></defs><rect width="1200" height="260" fill="url(#sky)"/><g class="sun"><circle cx="600" cy="120" r="78" fill="#FFD978" opacity=".25"/><circle cx="600" cy="120" r="54" fill="#FFC22E"/></g><g class="cloud" style="animation-delay:-5s"><path opacity="0.5" fill="#ffe3c2" d="M0 60q10-22 34-14q14-22 42-6q30-4 30 20z"/></g><g class="cloud" style="animation-delay:-22s"><path opacity="0.35" fill="#ffe3c2" d="M0 40q10-22 34-14q14-22 42-6q30-4 30 20z"/></g><g class="cloud" style="animation-delay:-33s"><path opacity="0.25" fill="#ffe3c2" d="M0 92q10-22 34-14q14-22 42-6q30-4 30 20z"/></g><path d="M0 200L150 110L300 180L450 100L600 170L760 95L930 180L1070 120L1200 185V260H0z" fill="#6e2119"/><path d="M0 225Q200 170 380 215Q500 160 600 150Q700 160 820 215Q1000 170 1200 220V260H0z" fill="#3a100b"/><g fill="#FFF3DA"><path d="M562 160h76v36h-76z"/><path d="M570 160L600 82L630 160z"/><path d="M548 196v-28l14-22l14 22v28zM624 196v-28l14-22l14 22v28z"/></g><path d="M590 196v-18q10-14 20 0v18z" fill="#B3261E"/><path d="M581 132h38M575 147h50" stroke="#F2A900" stroke-width="4"/><path d="M599 52h3v32h-3z" fill="#fff"/><path class="flag" d="M602 53l36 9l-36 11z" fill="#FF8A00"/><path d="M500 196q8 9 16 0z" fill="#B3261E"/><path class="glow" style="animation-delay:-0.0s" d="M508 183q7 9 0 13q-7-4 0-13z" fill="#FFD54A"/><path d="M530 196q8 9 16 0z" fill="#B3261E"/><path class="glow" style="animation-delay:-0.3s" d="M538 183q7 9 0 13q-7-4 0-13z" fill="#FFD54A"/><path d="M654 196q8 9 16 0z" fill="#B3261E"/><path class="glow" style="animation-delay:-0.6s" d="M662 183q7 9 0 13q-7-4 0-13z" fill="#FFD54A"/><path d="M684 196q8 9 16 0z" fill="#B3261E"/><path class="glow" style="animation-delay:-0.8999999999999999s" d="M692 183q7 9 0 13q-7-4 0-13z" fill="#FFD54A"/><rect y="214" width="1200" height="46" fill="#24191a"/><path class="lane" d="M0 250H1200" stroke="#F2A900" stroke-width="3" stroke-dasharray="34 26"/><g class="car"><path d="M10 236v-16q0-7 12-9l22-4l18-13q5-4 13-4h38q8 0 13 6l13 14l19 4q9 3 9 12v10z" fill="#FFC22E"/><path d="M57 207l16-12h18v12zM97 195h18l12 12H97z" fill="#fff"/><path d="M10 224h157v5H10z" fill="#B3261E"/><rect x="82" y="178" width="30" height="11" rx="3" fill="#fff"/><text x="97" y="187" font-size="9" font-weight="700" text-anchor="middle" fill="#1D1210">TAXI</text><path class="glow" d="M167 219l60-10v34z" fill="#fff3b0" opacity=".35"/><g class="wh"><circle cx="44" cy="240" r="13" fill="#111"/><circle cx="44" cy="240" r="7" fill="#ddd"/><path d="M44 233v14M37 240h14" stroke="#555" stroke-width="2"/></g><g class="wh"><circle cx="133" cy="240" r="13" fill="#111"/><circle cx="133" cy="240" r="7" fill="#ddd"/><path d="M133 233v14M126 240h14" stroke="#555" stroke-width="2"/></g></g><ellipse class="petal" cx="60" cy="0" rx="5" ry="3" fill="#FFB300" style="animation-delay:-2.1s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="155" cy="0" rx="5" ry="3" fill="#FF7A00" style="animation-delay:-3.4s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="250" cy="0" rx="5" ry="3" fill="#FFB300" style="animation-delay:-0.5s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="345" cy="0" rx="5" ry="3" fill="#FF7A00" style="animation-delay:-3.8s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="440" cy="0" rx="5" ry="3" fill="#FF7A00" style="animation-delay:-5.6s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="535" cy="0" rx="5" ry="3" fill="#FFB300" style="animation-delay:-1.6s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="630" cy="0" rx="5" ry="3" fill="#FF7A00" style="animation-delay:-1.9s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="725" cy="0" rx="5" ry="3" fill="#FFB300" style="animation-delay:-5.8s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="820" cy="0" rx="5" ry="3" fill="#FF7A00" style="animation-delay:-1.5s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="915" cy="0" rx="5" ry="3" fill="#FFB300" style="animation-delay:-5.8s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="1010" cy="0" rx="5" ry="3" fill="#FF7A00" style="animation-delay:-5.6s;transform-box:fill-box;transform-origin:center"/><ellipse class="petal" cx="1105" cy="0" rx="5" ry="3" fill="#FFB300" style="animation-delay:-1.2s;transform-box:fill-box;transform-origin:center"/></svg></div>
 
 <section id="hero">
   <div>
