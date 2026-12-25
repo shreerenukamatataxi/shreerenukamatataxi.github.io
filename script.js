@@ -1,264 +1,69 @@
-// ============================================
-// RENUKA MATA TOURS - MAIN JAVASCRIPT
-// ============================================
+var WA='919359511778';
+function wa(t){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener')}
 
-// ============================================
-// 1. MOBILE MENU TOGGLE
-// ============================================
-function toggleMenu() {
-    const navLinks = document.getElementById('navLinks');
-    const hamburger = document.querySelector('.hamburger');
-    navLinks.classList.toggle('open');
-    hamburger.classList.toggle('active');
+function tick(){
+  var now=new Date();
+  document.getElementById('clock').textContent=now.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Kolkata'});
+  var h=+now.toLocaleString('en-IN',{hour:'2-digit',hour12:false,timeZone:'Asia/Kolkata'})%24;
+  var s=h>=5&&h<12?'Good morning – cabs ready for early darshan':h<17?'Cabs available now – booking open':h<21?'Evening bookings open – 24/7 service':'Night service available – call us anytime';
+  document.getElementById('status').textContent=s;
+}
+tick();setInterval(tick,1000);
+
+var ROUTES=[['🛕 Mahurgad','⇄','🏛️ Nanded',132,'~1.5 hrs','Mahurgad to Nanded'],['🛕 Mahurgad','⇄','🌿 Kinwat',60,'~1 hr','Mahurgad to Kinwat'],['🚂 Kinwat Stn','→','🛕 Mahurgad',60,'Station pickup','Kinwat Station to Mahurgad'],['🛕 Mahurgad','→','✈️ Hyderabad',220,'~4 hrs','Mahurgad to Hyderabad'],['🛕 Mahurgad','→','🏙️ Aurangabad',270,'~5 hrs','Mahurgad to Aurangabad'],['🛕 Mahurgad','→','🙏 Shegaon',310,'~6 hrs','Mahurgad to Shegaon']];
+document.getElementById('routeGrid').innerHTML=ROUTES.map(function(r){
+  return '<div class="card rt rv-in"><div class="p"><span>'+r[0]+'</span><em>'+r[1]+'</em><span>'+r[2]+'</span></div><div class="m"><span><i class="fas fa-road"></i> ~'+r[3]+' km</span><span><i class="fas fa-clock"></i> '+r[4]+'</span></div><div class="est" style="font-size:16px">Rate on request</div><a class="sm" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Please tell me the '+r[5]+' taxi rate')+'">Get Rate &amp; Book</a></div>';
+}).join('')+'<div class="card rt rv-in"><div class="p"><span>📍 Any Location</span><em>→</em><span>📍 Custom</span></div><div class="m"><span><i class="fas fa-star"></i> Custom route</span><span><i class="fas fa-phone"></i> Call for rate</span></div><div class="est">Custom <small>rate</small></div><a class="sm" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('I need a taxi for a custom route')+'">Custom Booking</a></div>';
+
+function estimateBook(){
+  wa('Hello, please send me the rate for this trip.\nRoute: '+eRoute.value+'\nPickup point: '+(ePick.value.trim()||'Not given')+'\nDrop point: '+(eDrop.value.trim()||'Not given')+'\nVehicle: '+eVeh.value+'\nReturn trip: '+(eRound.checked?'Yes':'No'));
+}
+function quickBook(){
+  var f=qFrom.value,t=qTo.value;
+  if(f===t){alert('Please choose different From and To locations.');return}
+  if(qDrop.value&&qDate.value&&qDrop.value<qDate.value){alert('Drop date cannot be before pickup date.');return}
+  wa('Hello, I want to book a taxi.\nFrom: '+f+'\nTo: '+t+'\nPickup date: '+(qDate.value||'Not decided')+'\nDrop date: '+(qDrop.value||'Same day / not decided'));
+}
+function submitBooking(){
+  var n=cName.value.trim(),p=cPhone.value.replace(/[\s-]/g,''),e=document.getElementById('err');
+  if(!n){e.textContent='Please enter your name.';cName.focus();return}
+  if(!/^(\+91|91)?[6-9]\d{9}$/.test(p)){e.textContent='Please enter a valid 10-digit mobile number.';cPhone.focus();return}
+  if(!cDate.value){e.textContent='Please choose a pickup date.';cDate.focus();return}
+  if(cDrop.value&&cDrop.value<cDate.value){e.textContent='Drop date cannot be before pickup date.';cDrop.focus();return}
+  e.textContent='';
+  wa('*New Taxi Booking*\nName: '+n+'\nMobile: '+p+'\nFrom: '+cFrom.value+'\nTo: '+cTo.value+'\nPickup: '+cDate.value+(cTime.value?' at '+cTime.value:'')+'\nDrop date: '+(cDrop.value||'Same day / not decided')+'\nPassengers: '+(cPersons.value||'-')+'\nVehicle: '+cVehicle.value+'\nMessage: '+(cMsg.value.trim()||'-'));
 }
 
-// Close menu when clicking a link
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            document.getElementById('navLinks').classList.remove('open');
-            document.querySelector('.hamburger').classList.remove('active');
-        });
-    });
+var today=new Date().toISOString().split('T')[0];
+['qDate','cDate'].forEach(function(id){var d=document.getElementById(id);d.min=today;d.value=today});
+['q','c'].forEach(function(p){var a=document.getElementById(p+'Date'),d=document.getElementById(p+'Drop');d.min=today;a.addEventListener('change',function(){d.min=a.value||today;if(d.value&&d.value<a.value)d.value=''})});
+document.getElementById('yr').textContent=new Date().getFullYear();
+burger.addEventListener('click',function(){links.classList.toggle('open')});
+links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+
+window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;document.getElementById('prog').style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
+var io='IntersectionObserver' in window;
+document.querySelectorAll('.rv-in').forEach(function(el){
+  if(!io){el.classList.add('on');return}
+  new IntersectionObserver(function(en,ob){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');ob.unobserve(x.target)}})},{threshold:.12}).observe(el);
 });
-
-// ============================================
-// 2. QUICK BOOK FUNCTION
-// ============================================
-function quickBook() {
-    const from = document.getElementById('qFrom').value;
-    const to = document.getElementById('qTo').value;
-    const dateInput = document.getElementById('qDate');
-    const date = dateInput.value || 'Date to be confirmed';
-    
-    // Validation
-    if (from === to) {
-        showToast('⚠️ Please select different starting and destination locations!', 'warning');
-        return;
-    }
-    
-    if (!dateInput.value) {
-        showToast('📅 Please select a travel date!', 'warning');
-        return;
-    }
-    
-    // Success message
-    showToast('✅ Booking request sent! We will reply within 15 minutes on WhatsApp.', 'success');
-    
-    // WhatsApp message
-    const msg = `Hello! I need a taxi booking.%0A%0A📍 From: ${from}%0A📍 To: ${to}%0A📅 Date: ${date}%0A%0APlease share the rate and confirm availability.`;
-    
-    // 🔴 APNA WHATSAPP NUMBER YAHAN DAALEIN (91 ke baad 10 digit)
-    const phoneNumber = '9359511778'; // ← Isko apne number se replace karein
-    
-    window.open(`https://wa.me/${phoneNumber}?text=${msg}`, '_blank');
-}
-
-// ============================================
-// 3. CONTACT FORM SUBMIT FUNCTION
-// ============================================
-function submitBooking() {
-    const name = document.getElementById('cName').value.trim() || 'N/A';
-    const phone = document.getElementById('cPhone').value.trim() || 'N/A';
-    const from = document.getElementById('cFrom').value;
-    const to = document.getElementById('cTo').value;
-    const date = document.getElementById('cDate').value || 'N/A';
-    const persons = document.getElementById('cPersons').value || 'N/A';
-    const vehicle = document.getElementById('cVehicle').value;
-    const msg = document.getElementById('cMsg').value.trim() || 'No special request';
-    
-    // Validation
-    if (name === 'N/A' || name === '') {
-        showToast('⚠️ Please enter your name!', 'warning');
-        document.getElementById('cName').focus();
-        return;
-    }
-    
-    if (phone === 'N/A' || phone === '' || phone.length < 10) {
-        showToast('⚠️ Please enter a valid mobile number!', 'warning');
-        document.getElementById('cPhone').focus();
-        return;
-    }
-    
-    if (!document.getElementById('cDate').value) {
-        showToast('📅 Please select a travel date!', 'warning');
-        document.getElementById('cDate').focus();
-        return;
-    }
-    
-    // Success message
-    showToast('✅ Booking request sent successfully! We will reply within 15 minutes.', 'success');
-    
-    // WhatsApp message
-    const text = `🙏 Hello Renuka Mata Tours!%0A%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A%0A📍 From: ${from}%0A📍 To: ${to}%0A📅 Date: ${date}%0A👥 Passengers: ${persons}%0A🚗 Vehicle: ${vehicle}%0A%0A💬 Message: ${msg}%0A%0APlease confirm the booking.`;
-    
-    // 🔴 APNA WHATSAPP NUMBER YAHAN DAALEIN (91 ke baad 10 digit)
-    const phoneNumber = '9359511778'; // ← Isko apne number se replace karein
-    
-    window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
-}
-
-// ============================================
-// 4. TOAST NOTIFICATION SYSTEM
-// ============================================
-function showToast(message, type = 'info') {
-    // Remove existing toast if any
-    const existingToast = document.querySelector('.toast-notification');
-    if (existingToast) {
-        existingToast.remove();
-    }
-    
-    // Create toast element
-    const toast = document.createElement('div');
-    toast.className = 'toast-notification';
-    
-    // Set color based on type
-    let bgColor = '#25D366'; // success - green
-    let icon = '✅';
-    
-    if (type === 'warning') {
-        bgColor = '#FF9800';
-        icon = '⚠️';
-    } else if (type === 'error') {
-        bgColor = '#F44336';
-        icon = '❌';
-    } else if (type === 'info') {
-        bgColor = '#2196F3';
-        icon = 'ℹ️';
-    }
-    
-    toast.style.cssText = `
-        position: fixed;
-        top: 80px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: ${bgColor};
-        color: #fff;
-        padding: 14px 28px;
-        border-radius: 12px;
-        font-family: 'Inter', sans-serif;
-        font-size: 15px;
-        font-weight: 600;
-        z-index: 99999;
-        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-        animation: slideDown 0.5s ease;
-        max-width: 90%;
-        text-align: center;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    `;
-    
-    toast.innerHTML = `${icon} ${message}`;
-    
-    document.body.appendChild(toast);
-    
-    // Auto remove after 4 seconds
-    setTimeout(() => {
-        toast.style.animation = 'slideUp 0.5s ease';
-        setTimeout(() => {
-            if (toast.parentNode) {
-                toast.remove();
-            }
-        }, 500);
-    }, 4000);
-}
-
-// ============================================
-// 5. ADD TOAST ANIMATIONS
-// ============================================
-// Add animation styles dynamically
-const styleSheet = document.createElement('style');
-styleSheet.textContent = `
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateX(-50%) translateY(-30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    }
-    
-    @keyframes slideUp {
-        from {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        to {
-            opacity: 0;
-            transform: translateX(-50%) translateY(-30px);
-        }
-    }
-`;
-document.head.appendChild(styleSheet);
-
-// ============================================
-// 6. AUTO CLOSE MOBILE MENU ON RESIZE
-// ============================================
-window.addEventListener('resize', function() {
-    if (window.innerWidth > 640) {
-        document.getElementById('navLinks').classList.remove('open');
-        document.querySelector('.hamburger').classList.remove('active');
-    }
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var T=+el.dataset.count;
+  function run(){var s=null;(function f(ts){s=s||ts;var p=Math.min((ts-s)/1400,1);el.textContent=Math.floor((1-Math.pow(1-p,3))*T).toLocaleString('en-IN')+(p===1?'+':'');if(p<1)requestAnimationFrame(f)})(performance.now())}
+  if(io)new IntersectionObserver(function(en,ob){if(en[0].isIntersecting){run();ob.disconnect()}},{threshold:.5}).observe(el);else run();
 });
-
-// ============================================
-// 7. SET DEFAULT DATE IN QUICK BOOK
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    const dateInput = document.getElementById('qDate');
-    if (dateInput) {
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.setAttribute('min', today);
-        // Set default date to tomorrow
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        dateInput.value = tomorrow.toISOString().split('T')[0];
-    }
-    
-    // Set default date in contact form
-    const contactDate = document.getElementById('cDate');
-    if (contactDate) {
-        const today = new Date().toISOString().split('T')[0];
-        contactDate.setAttribute('min', today);
-    }
-});
-
-// ============================================
-// 8. SMOOTH SCROLL FOR NAV LINKS
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                const navHeight = document.querySelector('nav').offsetHeight;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-});
-
-// ============================================
-// 9. KEYBOARD SHORTCUT - PRESS ESC TO CLOSE MENU
-// ============================================
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        document.getElementById('navLinks').classList.remove('open');
-        document.querySelector('.hamburger').classList.remove('active');
-    }
-});
-
-console.log('🚀 Renuka Mata Tours - Website Loaded Successfully!');
-console.log('📞 WhatsApp Number: 919876543210 (Update this in script.js)');
+(function(){
+  var g=document.getElementById('gal'),n=document.getElementById('gnav'),f=g.children,i=0,seen=false,hold=0;
+  function btn(t,label,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',label);b.onclick=fn;n.appendChild(b);return b}
+  function mark(k){i=k;[].forEach.call(f,function(el,j){el.classList.toggle('on',j===k)});dots.forEach(function(d,j){d.classList.toggle('on',j===k)})}
+  function go(k){k=(k+f.length)%f.length;g.scrollTo({left:f[k].offsetLeft-f[0].offsetLeft,behavior:'smooth'})}
+  function user(k){hold=Date.now()+8000;go(k)}
+  btn('‹','Previous photo',function(){user(i-1)}).className='ar';
+  var dots=[].map.call(f,function(_,j){return btn('','Photo '+(j+1),function(){user(j)})});
+  btn('›','Next photo',function(){user(i+1)}).className='ar';
+  g.addEventListener('scroll',function(){var x=g.scrollLeft,best=0,d=1e9;[].forEach.call(f,function(el,j){var v=Math.abs(el.offsetLeft-f[0].offsetLeft-x);if(v<d){d=v;best=j}});if(best!==i)mark(best)},{passive:true});
+  g.addEventListener('pointerdown',function(){hold=Date.now()+8000});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.3}).observe(g);else seen=true;
+  mark(0);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(seen&&Date.now()>hold&&!document.hidden)go(i+1)},3500);
+})();
